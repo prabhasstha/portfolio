@@ -2,26 +2,64 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer components {
+  .bp-bg {
+    background-image: linear-gradient(rgba(16, 21, 31, 0.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(16, 21, 31, 0.14) 1px, transparent 1px);
+    background-size: 42px 42px;
+    background-position: -1px -1px;
+  }
+  .bracket {
+    position: relative;
+  }
+  .bracket::before,
+  .bracket::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: rgba(16, 21, 31, 0.28);
+    border-style: solid;
+    border-width: 0;
+  }
+  .bracket::before {
+    top: -1px;
+    left: -1px;
+    border-top-width: 1.5px;
+    border-left-width: 1.5px;
+  }
+  .bracket::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom-width: 1.5px;
+    border-right-width: 1.5px;
+  }
+  .kw {
+    color: #e85c2b;
+  }
+  .str {
+    color: #f0c674;
+  }
+  .cursor-blink {
+    display: inline-block;
+    width: 7px;
+    height: 15px;
+    background: #1fa98f;
+    vertical-align: -2px;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
   }
 }
