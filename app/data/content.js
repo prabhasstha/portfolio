@@ -3,38 +3,37 @@ export const profile = {
   role: "Full-Stack Developer // UI/UX Designer",
   tagline:
     "I design and build web products end to end — from wireframe to database schema. Interfaces that look considered, and code that runs the same way.",
-  email: "hello@prabhasshrestha.com",
-  github: "github.com/prabhasshrestha",
-  linkedin: "linkedin.com/in/prabhasshrestha",
+  email: "prabhasshrestha000@gmail.com",
+  github: "github.com/prabhasstha",
   location: "Kathmandu, Nepal — open to remote",
 };
 
 export const heroStats = [
-  { n: "3+", l: "yrs exp" },
-  { n: "20+", l: "projects" },
+  { n: "1+", l: "yrs exp" },
+  { n: "10+", l: "projects" },
   { n: "100%", l: "responsive" },
 ];
 
 export const projects = [
   {
-    version: "v1.0",
-    tag: "FULL-STACK",
+    version: "01",
+    category: "SaaS Dashboard",
     name: "Pulse",
     desc: "Real-time analytics dashboard for subscription businesses — live MRR, churn, and cohort tracking.",
     stack: ["React", "Node.js", "PostgreSQL"],
     thumb: "dark",
   },
   {
-    version: "v2.0",
-    tag: "FRONTEND",
+    version: "02",
+    category: "E-commerce Site",
     name: "Nimbus",
     desc: "Headless storefront with a custom checkout flow, built for speed on low-end connections.",
     stack: ["Next.js", "Stripe", "Tailwind"],
     thumb: "light",
   },
   {
-    version: "v1.4",
-    tag: "DESIGN SYSTEM",
+    version: "03",
+    category: "Design System",
     name: "Ember",
     desc: "Component library and design tokens shared across three product teams, built in Figma and Storybook.",
     stack: ["Figma", "Storybook", "TypeScript"],
@@ -42,24 +41,17 @@ export const projects = [
   },
 ];
 
-export const skills = {
-  build: [
-    { label: "JavaScript / TypeScript", level: 92 },
-    { label: "React / Next.js", level: 90 },
-    { label: "Node.js / Express", level: 85 },
-    { label: "Databases (SQL / Mongo)", level: 80 },
-  ],
-  design: [
-    { label: "UI / UX design", level: 90 },
-    { label: "Design systems", level: 85 },
-    { label: "Prototyping (Figma)", level: 88 },
-    { label: "Accessibility", level: 78 },
-  ],
-};
+export const skillsList = [
+  { label: "Frontend Development", icon: "Code2", level: 92 },
+  { label: "Backend Development", icon: "Server", level: 85 },
+  { label: "UI / UX Design", icon: "PenTool", level: 90 },
+  { label: "Design Systems", icon: "LayoutGrid", level: 85 },
+  { label: "Databases", icon: "Database", level: 80 },
+];
 
 export const impactStats = [
-  { num: "3+", lab: "Years experience" },
-  { num: "20+", lab: "Projects shipped" },
+  { num: "1+", lab: "Years experience" },
+  { num: "10+", lab: "Projects shipped" },
   { num: "12+", lab: "Happy clients" },
   { num: "98", lab: "Avg. Lighthouse score" },
   { num: "6", lab: "Stacks worked in" },

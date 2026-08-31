@@ -16,7 +16,7 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body className="bp-bg">{children}</body>
+      <body className="bp-white">{children}</body>
     </html>
   );
 }
