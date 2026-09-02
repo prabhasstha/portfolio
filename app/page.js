@@ -1,5 +1,6 @@
 import { Code2, Server, PenTool, LayoutGrid, Database, Quote, Mail, Terminal as GithubIcon, MapPin } from "lucide-react";
 import Terminal from "./components/Terminal";
+import Header from "./components/Header";
 import { profile, heroStats, projects, skillsList, impactStats, quote } from "./data/content";
 
 const icons = { Code2, Server, PenTool, LayoutGrid, Database };
@@ -7,49 +8,25 @@ const icons = { Code2, Server, PenTool, LayoutGrid, Database };
 export default function Home() {
   return (
     <>
-      <header className="border-b border-ink/10 py-6">
-        <div className="mx-auto flex max-w-[1180px] items-center justify-between px-10">
-          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft">
-            designing<span className="text-signal">/</span>building
-            <br />
-            for the web
-          </div>
-          <div className="flex h-[38px] w-[38px] items-center justify-center border border-ink/30 font-display text-sm font-semibold">
-            P<span className="text-signal">/</span>S
-          </div>
-          <div className="text-right">
-            <nav className="flex gap-7">
-              <a href="#work" className="font-mono text-xs uppercase tracking-wider text-ink-soft transition hover:text-trace">
-                Work
-              </a>
-              <a href="#skills" className="font-mono text-xs uppercase tracking-wider text-ink-soft transition hover:text-trace">
-                Skills
-              </a>
-              <a href="#contact" className="font-mono text-xs uppercase tracking-wider text-ink-soft transition hover:text-trace">
-                Contact
-              </a>
-            </nav>
-          </div>
-        </div>
-      </header>
+      <Header />
 
-      <section className="pt-20 pb-8 md:pt-28 md:pb-10">
-        <div className="mx-auto grid max-w-[1180px] grid-cols-1 items-start gap-16 px-6 md:grid-cols-[1.15fr_0.85fr] md:px-10">
+      <section className="pt-16 pb-8 md:pt-28 md:pb-10">
+        <div className="mx-auto grid max-w-[1180px] grid-cols-1 items-start gap-10 px-6 md:grid-cols-[1.15fr_0.85fr] md:gap-16 md:px-10">
           <div>
             <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft">
               portfolio <span className="text-signal">/</span> 2026
             </div>
-            <h1 className="mt-5 font-display text-[clamp(52px,7.5vw,100px)] font-bold uppercase leading-[0.92] tracking-tight">
+            <h1 className="mt-5 font-display text-[clamp(42px,12vw,100px)] font-bold uppercase leading-[0.95] tracking-tight">
               Prabhas
               <br />
               Shrestha
             </h1>
-            <div className="mt-6 font-mono text-base tracking-wide text-signal-dark">
+            <div className="mt-5 font-mono text-sm tracking-wide text-signal-dark sm:text-base">
               Full-Stack Developer <span className="mx-2 text-ink-faint">//</span> UI/UX Designer
             </div>
-            <p className="mt-6 max-w-[420px] text-ink-soft">{profile.tagline}</p>
+            <p className="mt-5 max-w-[420px] text-[15px] text-ink-soft sm:text-base">{profile.tagline}</p>
             <div className="mt-6 h-[3px] w-14 bg-trace" />
-            <div className="mt-8 flex items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#contact"
                 className="inline-flex items-center gap-2.5 border border-ink px-5 py-3 font-mono text-[12.5px] uppercase tracking-wide transition hover:bg-ink hover:text-paper"
@@ -73,10 +50,14 @@ export default function Home() {
               {heroStats.map((s, i) => (
                 <div
                   key={s.l}
-                  className={`flex-1 border-ink/30 px-3 py-3.5 text-center ${i < heroStats.length - 1 ? "border-r" : ""}`}
+                  className={`flex-1 border-ink/30 px-2 py-3 text-center sm:px-3 sm:py-3.5 ${
+                    i < heroStats.length - 1 ? "border-r" : ""
+                  }`}
                 >
-                  <div className="font-display text-xl font-bold text-signal-dark">{s.n}</div>
-                  <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-wide text-ink-soft">{s.l}</div>
+                  <div className="font-display text-lg font-bold text-signal-dark sm:text-xl">{s.n}</div>
+                  <div className="mt-0.5 font-mono text-[8.5px] uppercase tracking-wide text-ink-soft sm:text-[9.5px]">
+                    {s.l}
+                  </div>
                 </div>
               ))}
             </div>
@@ -86,9 +67,9 @@ export default function Home() {
 
       <section className="py-16" id="work">
         <div className="mx-auto max-w-[1180px] px-6 md:px-10">
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-[0.85fr_1fr_1fr_1fr] md:gap-6">
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-[0.85fr_1fr_1fr_1fr] md:gap-6">
             <div>
-              <h2 className="font-display text-[28px] font-bold uppercase leading-tight tracking-tight">
+              <h2 className="font-display text-[26px] font-bold uppercase leading-tight tracking-tight sm:text-[28px]">
                 Selected
                 <br />
                 Projects
@@ -112,30 +93,30 @@ export default function Home() {
                 <div className="flex items-baseline gap-2">
                   <span className="font-display text-lg font-bold text-signal-dark">{p.version}</span>
                   <span>
-                      <a
-                        href={p.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-mono text-[11px] font-semibold uppercase tracking-wide text-ink hover:text-signal-dark"
-                      >
-                        {p.name} ↗
-                      </a>
+                    <a
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-[11px] font-semibold uppercase tracking-wide text-ink hover:text-signal-dark"
+                    >
+                      {p.name} ↗
+                    </a>
                     <div className="text-[12px] text-ink-soft">{p.category}</div>
                   </span>
                 </div>
                 <div className="mt-2 h-[2px] w-8 bg-trace transition-all duration-300 group-hover:w-full" />
-                  <a        
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 block h-[170px] overflow-hidden border border-ink/10 bg-paper-alt"
-                  >
-                    <img
-                      src={p.image}
-                      alt={p.name}
-                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </a>
+                <a
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 block h-[170px] overflow-hidden border border-ink/10 bg-paper-alt"
+              >
+                <img
+                  src={p.image}
+                  alt={p.name}
+                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                />
+              </a>
               </div>
             ))}
           </div>
@@ -154,9 +135,9 @@ export default function Home() {
                   const Icon = icons[s.icon];
                   const barColor = i % 2 === 0 ? "bg-trace" : "bg-signal";
                   return (
-                    <div key={s.label} className="flex items-center gap-4">
+                    <div key={s.label} className="flex items-center gap-3 sm:gap-4">
                       <Icon className="h-4 w-4 flex-shrink-0 text-ink-soft" strokeWidth={1.5} />
-                      <span className="w-[170px] flex-shrink-0 font-mono text-[12px] uppercase tracking-wide text-ink-soft">
+                      <span className="w-[110px] flex-shrink-0 font-mono text-[10.5px] uppercase tracking-wide text-ink-soft sm:w-[170px] sm:text-[12px]">
                         {s.label}
                       </span>
                       <div className="relative h-[2px] flex-1 bg-ink/10">
@@ -175,17 +156,19 @@ export default function Home() {
 
               <div className="mt-8 flex divide-x divide-ink/15">
                 {impactStats.slice(0, 3).map((s) => (
-                  <div key={s.lab} className="flex-1 px-5 first:pl-0">
-                    <div className="font-display text-4xl font-bold text-signal-dark">{s.num}</div>
-                    <div className="mt-2 font-mono text-[10px] uppercase tracking-wide text-ink-soft">{s.lab}</div>
+                  <div key={s.lab} className="flex-1 px-3 first:pl-0 sm:px-5">
+                    <div className="font-display text-3xl font-bold text-signal-dark sm:text-4xl">{s.num}</div>
+                    <div className="mt-2 font-mono text-[9px] uppercase tracking-wide text-ink-soft sm:text-[10px]">
+                      {s.lab}
+                    </div>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-8 flex gap-4 bg-ink p-6 text-[#EDEFF3]">
+              <div className="mt-8 flex gap-4 bg-ink p-5 text-[#EDEFF3] sm:p-6">
                 <Quote className="h-6 w-6 flex-shrink-0 text-trace" fill="currentColor" strokeWidth={0} />
                 <div>
-                  <p className="font-display text-[17px] leading-snug">{quote.text}</p>
+                  <p className="font-display text-[16px] leading-snug sm:text-[17px]">{quote.text}</p>
                   <div className="mt-3 font-mono text-[11px] uppercase tracking-wide text-white/50">{quote.attr}</div>
                 </div>
               </div>
@@ -212,18 +195,24 @@ export default function Home() {
             <div className="space-y-6 md:pl-12">
               <div className="flex items-start gap-4">
                 <Mail className="mt-0.5 h-4 w-4 flex-shrink-0 text-trace" strokeWidth={1.5} />
-                <div>
+                <div className="min-w-0">
                   <div className="font-mono text-[10px] uppercase tracking-wide text-ink-faint">Email</div>
-                  <a href={`mailto:${profile.email}`} className="text-[14.5px] text-ink hover:text-signal-dark">
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="break-all text-[14.5px] text-ink hover:text-signal-dark"
+                  >
                     {profile.email}
                   </a>
                 </div>
               </div>
               <div className="flex items-start gap-4">
                 <GithubIcon className="mt-0.5 h-4 w-4 flex-shrink-0 text-trace" strokeWidth={1.5} />
-                <div>
+                <div className="min-w-0">
                   <div className="font-mono text-[10px] uppercase tracking-wide text-ink-faint">Github</div>
-                  <a href={`https://${profile.github}`} className="text-[14.5px] text-ink hover:text-signal-dark">
+                  <a
+                    href={`https://${profile.github}`}
+                    className="break-all text-[14.5px] text-ink hover:text-signal-dark"
+                  >
                     {profile.github}
                   </a>
                 </div>
