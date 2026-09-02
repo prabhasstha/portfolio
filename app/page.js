@@ -1,6 +1,5 @@
 import { Code2, Server, PenTool, LayoutGrid, Database, Quote, Mail, Terminal as GithubIcon, MapPin } from "lucide-react";
 import Terminal from "./components/Terminal";
-import ProjectThumb from "./components/ProjectThumb";
 import { profile, heroStats, projects, skillsList, impactStats, quote } from "./data/content";
 
 const icons = { Code2, Server, PenTool, LayoutGrid, Database };
@@ -99,7 +98,9 @@ export default function Home() {
                 A selection of work that reflects strategy, clarity, and impact.
               </p>
               <a
-                href="#"
+                href={`https://${profile.github}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-8 inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-wide text-trace hover:text-signal-dark"
               >
                 View all projects →
@@ -111,14 +112,30 @@ export default function Home() {
                 <div className="flex items-baseline gap-2">
                   <span className="font-display text-lg font-bold text-signal-dark">{p.version}</span>
                   <span>
-                    <div className="font-mono text-[11px] font-semibold uppercase tracking-wide text-ink">{p.name}</div>
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono text-[11px] font-semibold uppercase tracking-wide text-ink hover:text-signal-dark"
+                      >
+                        {p.name} ↗
+                      </a>
                     <div className="text-[12px] text-ink-soft">{p.category}</div>
                   </span>
                 </div>
                 <div className="mt-2 h-[2px] w-8 bg-trace transition-all duration-300 group-hover:w-full" />
-                <div className="mt-4 transition-transform duration-300 group-hover:-translate-y-1">
-                  <ProjectThumb type={p.thumb} />
-                </div>
+                  <a        
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 block h-[170px] overflow-hidden border border-ink/10 bg-paper-alt"
+                  >
+                    <img
+                      src={p.image}
+                      alt={p.name}
+                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </a>
               </div>
             ))}
           </div>
